@@ -116,9 +116,20 @@ export async function generateTranscription(fileData, apiKey, modelId = 'gemini-
 
   const data = await response.json();
   
-  if (data.candidates && data.candidates.length > 0 && data.candidates[0].content.parts.length > 0) {
-    return data.candidates[0].content.parts[0].text;
+  if (data.promptFeedback && data.promptFeedback.blockReason) {
+    throw new Error(`Prompt blocked by safety settings: ${data.promptFeedback.blockReason}`);
+  }
+
+  if (data.candidates && data.candidates.length > 0) {
+    const candidate = data.candidates[0];
+    if (candidate.finishReason === 'SAFETY') {
+      throw new Error('Transcription blocked due to safety restrictions.');
+    }
+    if (candidate.content && candidate.content.parts && candidate.content.parts.length > 0) {
+      return candidate.content.parts[0].text;
+    }
   }
   
-  throw new Error('No transcription returned');
+  console.error("Unexpected API response structure:", data);
+  throw new Error('No transcription returned. The file might be too large or empty.');
 }
