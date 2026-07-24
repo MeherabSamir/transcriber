@@ -113,7 +113,6 @@ function App() {
           >
             <option value="gemini-flash-latest">Gemini Flash (Default, Fast & Free)</option>
             <option value="gemini-3.6-flash">Gemini 3.6 Flash (Specific Version)</option>
-            <option value="gemini-pro-latest">Gemini Pro Latest (Highest Accuracy, Check Quota)</option>
           </select>
         </div>
 
