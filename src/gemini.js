@@ -93,7 +93,7 @@ export async function generateTranscription(fileData, apiKey, modelId = 'gemini-
             }
           },
           {
-            text: "You are a professional transcriber. Provide a highly accurate, verbatim transcription of the provided audio/video file.\\n\\nRequirements:\\n1. **Use strict Markdown formatting** for the entire output.\\n2. **Identify speakers** (e.g., **Speaker 1:**, **Speaker 2:**, or use their names/roles if identifiable) and format their names in bold.\\n3. **Use clear paragraph breaks** between different speakers or major topic shifts.\\n4. Transcribe exactly what is said without summarizing or omitting content.\\n5. If multiple languages are spoken (e.g., English and Bengali), transcribe both accurately in their respective scripts."
+            text: "Please generate a verbatim transcript of the speech in this audio file. Write exactly what is said, word for word. Do not summarize, skip, or omit any parts of the audio. If multiple languages are spoken, transcribe them in their original languages."
           }
         ]
       }
