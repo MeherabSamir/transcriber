@@ -56,7 +56,7 @@ export async function uploadFileToGemini(file, apiKey, onProgress) {
   return uploadData.file;
 }
 
-export async function generateTranscription(fileData, apiKey) {
+export async function generateTranscription(fileData, apiKey, modelId = 'gemini-flash-latest') {
   const cleanApiKey = apiKey.trim().replace(/^["']|["']$/g, '');
   // Check state first to see if it's processing (audio/video requires processing)
   let isProcessing = true;
@@ -80,7 +80,7 @@ export async function generateTranscription(fileData, apiKey) {
     }
   }
 
-  const generateUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent`;
+  const generateUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent`;
   
   const payload = {
     contents: [
@@ -93,7 +93,7 @@ export async function generateTranscription(fileData, apiKey) {
             }
           },
           {
-            text: "Please provide a highly accurate and complete transcription of this audio/video file. Include speaker separation if possible, and output only the transcription."
+            text: "You are a professional transcriber. Provide a highly accurate, verbatim transcription of the provided audio/video file.\\n\\nRequirements:\\n1. **Use strict Markdown formatting** for the entire output.\\n2. **Identify speakers** (e.g., **Speaker 1:**, **Speaker 2:**, or use their names/roles if identifiable) and format their names in bold.\\n3. **Use clear paragraph breaks** between different speakers or major topic shifts.\\n4. Transcribe exactly what is said without summarizing or omitting content.\\n5. If multiple languages are spoken (e.g., English and Bengali), transcribe both accurately in their respective scripts."
           }
         ]
       }

@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { UploadCloud, Key, FileAudio, Loader2, Copy, CheckCircle2, AlertCircle } from 'lucide-react';
 import { uploadFileToGemini, generateTranscription } from './gemini';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 function App() {
   const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
@@ -10,6 +12,7 @@ function App() {
   const [transcript, setTranscript] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [modelId, setModelId] = useState('gemini-flash-latest');
   const fileInputRef = useRef(null);
 
   const onDragOver = (e) => {
@@ -65,7 +68,7 @@ function App() {
       
       setStatus('generating');
       
-      const result = await generateTranscription(fileData, apiKey);
+      const result = await generateTranscription(fileData, apiKey, modelId);
       
       setTranscript(result);
       setStatus('success');
@@ -87,11 +90,33 @@ function App() {
       <div className="flex-col flex-center gap-sm">
         <h1>Transcriber</h1>
         <p style={{ color: 'var(--text-secondary)' }}>
-          High-accuracy audio and video transcription powered by Google Gemini 1.5 Pro.
+          High-accuracy audio and video transcription powered by Google Gemini.
         </p>
       </div>
 
       <div className="glass-panel flex-col gap-lg">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <label style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>Select AI Model:</label>
+          <select 
+            value={modelId} 
+            onChange={(e) => setModelId(e.target.value)}
+            style={{ 
+              padding: '0.75rem', 
+              borderRadius: '8px', 
+              background: 'var(--bg-secondary)', 
+              color: 'var(--text-primary)', 
+              border: '1px solid var(--border-glass)',
+              outline: 'none',
+              cursor: 'pointer',
+              fontSize: '1rem'
+            }}
+          >
+            <option value="gemini-flash-latest">Gemini Flash (Default, Fast & Free)</option>
+            <option value="gemini-3.6-flash">Gemini 3.6 Flash (Specific Version)</option>
+            <option value="gemini-pro-latest">Gemini Pro Latest (Highest Accuracy, Check Quota)</option>
+          </select>
+        </div>
+
         {/* File Drop Zone */}
         <div 
           className={`drop-zone ${isDragging ? 'drag-active' : ''}`}
@@ -163,8 +188,10 @@ function App() {
                 {copied ? 'Copied!' : 'Copy to Clipboard'}
               </button>
             </div>
-            <div className="transcript-box">
-              {transcript}
+            <div className="transcript-box" style={{ lineHeight: '1.6' }}>
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {transcript}
+              </ReactMarkdown>
             </div>
           </div>
         )}
