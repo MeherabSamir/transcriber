@@ -93,7 +93,7 @@ export async function generateTranscription(fileData, apiKey, modelId = 'gemini-
             }
           },
           {
-            text: "Please generate a verbatim transcript of the speech in this audio file. Write exactly what is said, word for word. Do not summarize, skip, or omit any parts of the audio. If multiple languages are spoken, transcribe them in their original languages."
+            text: "Transcribe the audio sequentially from the very beginning. Your priority is 100% verbatim accuracy, word for word, starting from 00:00. Do not attempt to summarize, skip ahead, or compress the middle of the audio. It is completely acceptable and expected if the transcription gets abruptly cut off when you reach your maximum output length. DO NOT skip any words to save space."
           }
         ]
       }
