@@ -83,6 +83,13 @@ export async function generateTranscription(fileData, apiKey, modelId = 'gemini-
   const generateUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent`;
   
   const payload = {
+    systemInstruction: {
+      parts: [
+        {
+          text: "You are a professional transcription engine. Your sole purpose is to output a 100% accurate, word-for-word transcript of the audio file. You must transcribe everything sequentially starting exactly from 00:00. Do NOT summarize. Do NOT omit any words. Do NOT compress the middle. It is entirely acceptable if your response is abruptly cut off due to length limits. Priority is absolute verbatim accuracy."
+        }
+      ]
+    },
     contents: [
       {
         parts: [
@@ -93,7 +100,7 @@ export async function generateTranscription(fileData, apiKey, modelId = 'gemini-
             }
           },
           {
-            text: "Transcribe the audio sequentially from the very beginning. Your priority is 100% verbatim accuracy, word for word, starting from 00:00. Do not attempt to summarize, skip ahead, or compress the middle of the audio. It is completely acceptable and expected if the transcription gets abruptly cut off when you reach your maximum output length. DO NOT skip any words to save space."
+            text: "Please transcribe the attached audio file verbatim."
           }
         ]
       }
@@ -117,7 +124,8 @@ export async function generateTranscription(fileData, apiKey, modelId = 'gemini-
       }
     ],
     generationConfig: {
-      maxOutputTokens: 8192
+      maxOutputTokens: 8192,
+      temperature: 0.1
     }
   };
 
